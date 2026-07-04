@@ -57,6 +57,14 @@ export interface SchoolSettings {
   contactSubjects:    string[] | null;
   // News page
   newsletters:        { title: string; date: string }[] | null;
+  // Homepage "Why {label}" heading override — falls back to the first word
+  // of schoolName when blank
+  whyLabel:           string | null;
+  // Gallery, testimonials, staff — separate tables, not JSON columns; saving
+  // these replaces the full set server-side (see school.controller.ts)
+  photos:             { url: string; caption?: string | null; featured?: boolean }[] | null;
+  testimonials:       { quote: string; author: string; role: string }[] | null;
+  staff:              { name: string; role: string; subject?: string | null; photo?: string | null }[] | null;
   updatedAt:          string;
 }
 

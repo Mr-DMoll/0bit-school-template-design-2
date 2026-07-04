@@ -23,6 +23,10 @@ export interface SchoolConfig {
   principalName: string; principalPhoto: string; principalMessage: string;
   stats: SchoolStats; type: "primary" | "high"; province: string;
   heroPhoto: string; photos: string[];
+  // Hero carousel images — the subset of `photos` an admin has starred as
+  // "Feature in Hero", in gallery order. Falls back to [heroPhoto] if
+  // nothing's been starred yet (see fetchSchool.ts).
+  heroPhotos: string[];
   staffList: StaffMember[]; newsItems: NewsItem[];
   termDates: { term: string; start: string; end: string }[];
   testimonials: Testimonial[];
@@ -30,6 +34,7 @@ export interface SchoolConfig {
   socialFacebook: string; socialTwitter: string; socialYoutube: string;
   footerBio: string;
   ctaTitle: string; ctaBody: string; ctaBullets: string[];
+  whyLabel: string;
   // About page
   aboutSubtitle: string;
   aboutHistory: string[];
@@ -66,8 +71,8 @@ export interface SchoolConfig {
 export const SCHOOL: SchoolConfig = {
   schoolName: "Thandeka Secondary School",
   motto: "Knowledge. Character. Ubuntu.",
-  accentColor: "#C2542E",
-  accentSoft: "#E8D9C3",
+  accentColor: "#0EA678",
+  accentSoft: "#D9F2E8",
   logoUrl: "",
   address: "14 Mthembu Street, Soweto, Gauteng, 1804",
   phone: "+27 11 938 4421",
@@ -85,6 +90,9 @@ export const SCHOOL: SchoolConfig = {
     "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=700&h=500&fit=crop&auto=format",
     "https://images.unsplash.com/photo-1529390079861-591de354faf5?w=700&h=500&fit=crop&auto=format",
     "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=700&h=500&fit=crop&auto=format",
+  ],
+  heroPhotos: [
+    "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1400&h=900&fit=crop&auto=format",
   ],
   staffList: [
     { name: "Mrs. Nomsa Dlamini", role: "Principal", subject: "Mathematics", photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=300&fit=crop&auto=format" },
@@ -120,6 +128,7 @@ export const SCHOOL: SchoolConfig = {
   ctaTitle: "Be part of something extraordinary.",
   ctaBody: "Applications are open. Join a community that believes in every learner's potential.",
   ctaBullets: ["Applications close 30 September", "Grade 8 & Grade 1 intake", "No application fee"],
+  whyLabel: "Thandeka",
   // About page
   aboutSubtitle: "Forty-seven years of community, learning, and growth in Soweto.",
   aboutHistory: [

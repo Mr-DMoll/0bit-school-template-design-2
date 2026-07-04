@@ -8,7 +8,9 @@ export default async function MarketingLayout({ children }: { children: React.Re
     <div className="school-site min-h-screen flex flex-col">
       <PageViewTracker />
       <Nav school={school} showBlog={showBlog} />
-      <main className="flex-1">{children}</main>
+      {/* pt-16 reserves the space the now-fixed nav no longer takes up in flow;
+          the homepage hero cancels it out with -mt-16 so it can sit under the nav. */}
+      <main className="flex-1 pt-16">{children}</main>
       <Footer school={school} />
     </div>
   );

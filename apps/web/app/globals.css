@@ -12,12 +12,12 @@
    DESIGN TOKENS — LIGHT THEME (default)
    ═══════════════════════════════════════════════════════════════════════════ */
 :root {
-  /* ── Accent — same terracotta as the public site (school.accentColor) ──── */
-  --color-accent:         #C2542E;
-  --color-accent-hover:   #A8431F;
+  /* ── Accent — emerald, matching the public site (school.accentColor) ───── */
+  --color-accent:         #0EA678;
+  --color-accent-hover:   #0C8A63;
   --color-accent-text:    #ffffff;
-  --color-accent-subtle:  rgba(194, 84, 46, 0.10);
-  --color-accent-border:  rgba(194, 84, 46, 0.25);
+  --color-accent-subtle:  rgba(14, 166, 120, 0.10);
+  --color-accent-border:  rgba(14, 166, 120, 0.25);
 
   /* ── Page backgrounds — warm cream, matching the public site ────────────── */
   --color-bg:             #FAF8F4;
@@ -50,10 +50,10 @@
   --color-sidebar-text:             #7A6E63;
   --color-sidebar-text-hover:       #1C1A17;
   --color-sidebar-text-active:      #1C1A17;
-  --color-sidebar-item-hover:       rgba(194,84,46,0.06);
-  --color-sidebar-item-active-bg:   rgba(194,84,46,0.10);
-  --color-sidebar-indicator:        #C2542E;
-  --color-sidebar-icon-active:      #C2542E;
+  --color-sidebar-item-hover:       rgba(14,166,120,0.06);
+  --color-sidebar-item-active-bg:   rgba(14,166,120,0.10);
+  --color-sidebar-indicator:        #0EA678;
+  --color-sidebar-icon-active:      #0EA678;
   --sidebar-expanded:               220px;
   --sidebar-collapsed:              60px;
 
@@ -84,12 +84,12 @@
    DESIGN TOKENS — DARK THEME
    ═══════════════════════════════════════════════════════════════════════════ */
 :root.dark {
-  /* ── Accent — same terracotta, slightly brighter for contrast on dark ──── */
-  --color-accent:         #D9663D;
-  --color-accent-hover:   #C2542E;
+  /* ── Accent — same emerald, slightly brighter for contrast on dark ──────── */
+  --color-accent:         #22C08C;
+  --color-accent-hover:   #0EA678;
   --color-accent-text:    #ffffff;
-  --color-accent-subtle:  rgba(217,102,61,0.15);
-  --color-accent-border:  rgba(217,102,61,0.30);
+  --color-accent-subtle:  rgba(34,192,140,0.15);
+  --color-accent-border:  rgba(34,192,140,0.30);
 
   /* ── Page backgrounds — warm charcoal/brown, not generic slate ──────────── */
   --color-bg:             #1C1A17;
@@ -122,7 +122,7 @@
   --color-sidebar-text-hover:       #FAF8F4;
   --color-sidebar-text-active:      #FAF8F4;
   --color-sidebar-item-hover:       rgba(255,255,255,0.05);
-  --color-sidebar-item-active-bg:   rgba(217,102,61,0.18);
+  --color-sidebar-item-active-bg:   rgba(34,192,140,0.18);
 
   /* ── Status ────────────────────────────────────────────────────────────── */
   --color-success-subtle: rgba(16,185,129,0.12);
@@ -237,9 +237,9 @@
   --foreground:         #1C1A17;
   --card:               #FFFFFF;
   --card-foreground:    #1C1A17;
-  --primary:            #C2542E;
+  --primary:            #0EA678;
   --primary-foreground: #FAF8F4;
-  --secondary:          #E8D9C3;
+  --secondary:          #D9F2E8;
   --secondary-foreground: #1C1A17;
   --muted:              #EDE5D8;
   --muted-foreground:   #7A6E63;

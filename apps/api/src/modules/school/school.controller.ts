@@ -32,6 +32,7 @@ const CONTENT_FIELDS = [
   "officeHours", "contactSubjects",
   // News page
   "newsletters",
+  "whyLabel",
 ] as const;
 
 // ── GET /school — public, the public site + dashboard branding both read this ─
@@ -62,10 +63,45 @@ export const updateSchool = catchAsync(async (req: Request, res: Response) => {
     if (req.body[field] !== undefined) data[field] = req.body[field];
   }
 
+  // Gallery photos, testimonials, and staff are separate tables (not JSON
+  // columns on School), so a "save" here means replace-all: wipe whatever
+  // rows exist for this school and recreate them from the submitted array,
+  // using array position as sortOrder. Content-level, so Manager can edit too.
+  //
+  // upsert() type-validates BOTH the update and create branches regardless
+  // of which one actually runs, and `deleteMany` is only valid on an update
+  // (there's nothing to delete on a row that doesn't exist yet) — so update
+  // and create need their own separate relation shapes, not one shared object.
+  const updateData: Record<string, unknown> = { ...data };
+  const createData: Record<string, unknown> = { ...data };
+
+  if (req.body.photos !== undefined) {
+    const photos = req.body.photos as { url: string; caption?: string; featured?: boolean }[];
+    const rows = photos.map((p, i) => ({ url: p.url, caption: p.caption, featured: p.featured ?? false, sortOrder: i }));
+    updateData.photos = { deleteMany: {}, create: rows };
+    createData.photos = { create: rows };
+  }
+  if (req.body.testimonials !== undefined) {
+    const testimonials = req.body.testimonials as { quote: string; author: string; role: string }[];
+    // Pick only the real content fields — the incoming objects are echoed
+    // back from the GET response and carry `id`/`schoolId`, which a nested
+    // `create` under a relation rejects (the relation sets schoolId itself).
+    const rows = testimonials.map((t, i) => ({ quote: t.quote, author: t.author, role: t.role, sortOrder: i }));
+    updateData.testimonials = { deleteMany: {}, create: rows };
+    createData.testimonials = { create: rows };
+  }
+  if (req.body.staff !== undefined) {
+    const staff = req.body.staff as { name: string; role: string; subject?: string; photo?: string }[];
+    const rows = staff.map((s, i) => ({ name: s.name, role: s.role, subject: s.subject, photo: s.photo, sortOrder: i }));
+    updateData.staff = { deleteMany: {}, create: rows };
+    createData.staff = { create: rows };
+  }
+
   const school = await prisma.school.upsert({
     where:  { id: "singleton" },
-    update: data,
-    create: { id: "singleton", ...data },
+    update: updateData,
+    create: { id: "singleton", ...createData },
+    include: { staff: { orderBy: { sortOrder: "asc" } }, testimonials: { orderBy: { sortOrder: "asc" } }, photos: { orderBy: { sortOrder: "asc" } } },
   });
 
   res.json({ status: "success", data: { school } });

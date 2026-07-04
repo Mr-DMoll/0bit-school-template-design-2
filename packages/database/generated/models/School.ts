@@ -71,6 +71,7 @@ export type SchoolMinAggregateOutputType = {
   admissionsFeeNote: string | null
   parentPortalUrl: string | null
   officeHours: string | null
+  whyLabel: string | null
   updatedAt: Date | null
 }
 
@@ -107,6 +108,7 @@ export type SchoolMaxAggregateOutputType = {
   admissionsFeeNote: string | null
   parentPortalUrl: string | null
   officeHours: string | null
+  whyLabel: string | null
   updatedAt: Date | null
 }
 
@@ -159,6 +161,7 @@ export type SchoolCountAggregateOutputType = {
   officeHours: number
   contactSubjects: number
   newsletters: number
+  whyLabel: number
   updatedAt: number
   _all: number
 }
@@ -209,6 +212,7 @@ export type SchoolMinAggregateInputType = {
   admissionsFeeNote?: true
   parentPortalUrl?: true
   officeHours?: true
+  whyLabel?: true
   updatedAt?: true
 }
 
@@ -245,6 +249,7 @@ export type SchoolMaxAggregateInputType = {
   admissionsFeeNote?: true
   parentPortalUrl?: true
   officeHours?: true
+  whyLabel?: true
   updatedAt?: true
 }
 
@@ -297,6 +302,7 @@ export type SchoolCountAggregateInputType = {
   officeHours?: true
   contactSubjects?: true
   newsletters?: true
+  whyLabel?: true
   updatedAt?: true
   _all?: true
 }
@@ -436,6 +442,7 @@ export type SchoolGroupByOutputType = {
   officeHours: string | null
   contactSubjects: runtime.JsonValue | null
   newsletters: runtime.JsonValue | null
+  whyLabel: string | null
   updatedAt: Date
   _count: SchoolCountAggregateOutputType | null
   _avg: SchoolAvgAggregateOutputType | null
@@ -511,6 +518,7 @@ export type SchoolWhereInput = {
   officeHours?: Prisma.StringNullableFilter<"School"> | string | null
   contactSubjects?: Prisma.JsonNullableFilter<"School">
   newsletters?: Prisma.JsonNullableFilter<"School">
+  whyLabel?: Prisma.StringNullableFilter<"School"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"School"> | Date | string
   staff?: Prisma.StaffMemberListRelationFilter
   posts?: Prisma.PostListRelationFilter
@@ -568,6 +576,7 @@ export type SchoolOrderByWithRelationInput = {
   officeHours?: Prisma.SortOrderInput | Prisma.SortOrder
   contactSubjects?: Prisma.SortOrderInput | Prisma.SortOrder
   newsletters?: Prisma.SortOrderInput | Prisma.SortOrder
+  whyLabel?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   staff?: Prisma.StaffMemberOrderByRelationAggregateInput
   posts?: Prisma.PostOrderByRelationAggregateInput
@@ -628,6 +637,7 @@ export type SchoolWhereUniqueInput = Prisma.AtLeast<{
   officeHours?: Prisma.StringNullableFilter<"School"> | string | null
   contactSubjects?: Prisma.JsonNullableFilter<"School">
   newsletters?: Prisma.JsonNullableFilter<"School">
+  whyLabel?: Prisma.StringNullableFilter<"School"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"School"> | Date | string
   staff?: Prisma.StaffMemberListRelationFilter
   posts?: Prisma.PostListRelationFilter
@@ -685,6 +695,7 @@ export type SchoolOrderByWithAggregationInput = {
   officeHours?: Prisma.SortOrderInput | Prisma.SortOrder
   contactSubjects?: Prisma.SortOrderInput | Prisma.SortOrder
   newsletters?: Prisma.SortOrderInput | Prisma.SortOrder
+  whyLabel?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.SchoolCountOrderByAggregateInput
   _avg?: Prisma.SchoolAvgOrderByAggregateInput
@@ -745,6 +756,7 @@ export type SchoolScalarWhereWithAggregatesInput = {
   officeHours?: Prisma.StringNullableWithAggregatesFilter<"School"> | string | null
   contactSubjects?: Prisma.JsonNullableWithAggregatesFilter<"School">
   newsletters?: Prisma.JsonNullableWithAggregatesFilter<"School">
+  whyLabel?: Prisma.StringNullableWithAggregatesFilter<"School"> | string | null
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"School"> | Date | string
 }
 
@@ -797,6 +809,7 @@ export type SchoolCreateInput = {
   officeHours?: string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: string | null
   updatedAt?: Date | string
   staff?: Prisma.StaffMemberCreateNestedManyWithoutSchoolInput
   posts?: Prisma.PostCreateNestedManyWithoutSchoolInput
@@ -854,6 +867,7 @@ export type SchoolUncheckedCreateInput = {
   officeHours?: string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: string | null
   updatedAt?: Date | string
   staff?: Prisma.StaffMemberUncheckedCreateNestedManyWithoutSchoolInput
   posts?: Prisma.PostUncheckedCreateNestedManyWithoutSchoolInput
@@ -911,6 +925,7 @@ export type SchoolUpdateInput = {
   officeHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   staff?: Prisma.StaffMemberUpdateManyWithoutSchoolNestedInput
   posts?: Prisma.PostUpdateManyWithoutSchoolNestedInput
@@ -968,6 +983,7 @@ export type SchoolUncheckedUpdateInput = {
   officeHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   staff?: Prisma.StaffMemberUncheckedUpdateManyWithoutSchoolNestedInput
   posts?: Prisma.PostUncheckedUpdateManyWithoutSchoolNestedInput
@@ -1025,6 +1041,7 @@ export type SchoolCreateManyInput = {
   officeHours?: string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: string | null
   updatedAt?: Date | string
 }
 
@@ -1077,6 +1094,7 @@ export type SchoolUpdateManyMutationInput = {
   officeHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1129,6 +1147,7 @@ export type SchoolUncheckedUpdateManyInput = {
   officeHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1181,6 +1200,7 @@ export type SchoolCountOrderByAggregateInput = {
   officeHours?: Prisma.SortOrder
   contactSubjects?: Prisma.SortOrder
   newsletters?: Prisma.SortOrder
+  whyLabel?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -1223,6 +1243,7 @@ export type SchoolMaxOrderByAggregateInput = {
   admissionsFeeNote?: Prisma.SortOrder
   parentPortalUrl?: Prisma.SortOrder
   officeHours?: Prisma.SortOrder
+  whyLabel?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -1259,6 +1280,7 @@ export type SchoolMinOrderByAggregateInput = {
   admissionsFeeNote?: Prisma.SortOrder
   parentPortalUrl?: Prisma.SortOrder
   officeHours?: Prisma.SortOrder
+  whyLabel?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -1404,6 +1426,7 @@ export type SchoolCreateWithoutStaffInput = {
   officeHours?: string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: string | null
   updatedAt?: Date | string
   posts?: Prisma.PostCreateNestedManyWithoutSchoolInput
   testimonials?: Prisma.TestimonialCreateNestedManyWithoutSchoolInput
@@ -1460,6 +1483,7 @@ export type SchoolUncheckedCreateWithoutStaffInput = {
   officeHours?: string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: string | null
   updatedAt?: Date | string
   posts?: Prisma.PostUncheckedCreateNestedManyWithoutSchoolInput
   testimonials?: Prisma.TestimonialUncheckedCreateNestedManyWithoutSchoolInput
@@ -1532,6 +1556,7 @@ export type SchoolUpdateWithoutStaffInput = {
   officeHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   posts?: Prisma.PostUpdateManyWithoutSchoolNestedInput
   testimonials?: Prisma.TestimonialUpdateManyWithoutSchoolNestedInput
@@ -1588,6 +1613,7 @@ export type SchoolUncheckedUpdateWithoutStaffInput = {
   officeHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   posts?: Prisma.PostUncheckedUpdateManyWithoutSchoolNestedInput
   testimonials?: Prisma.TestimonialUncheckedUpdateManyWithoutSchoolNestedInput
@@ -1644,6 +1670,7 @@ export type SchoolCreateWithoutPostsInput = {
   officeHours?: string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: string | null
   updatedAt?: Date | string
   staff?: Prisma.StaffMemberCreateNestedManyWithoutSchoolInput
   testimonials?: Prisma.TestimonialCreateNestedManyWithoutSchoolInput
@@ -1700,6 +1727,7 @@ export type SchoolUncheckedCreateWithoutPostsInput = {
   officeHours?: string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: string | null
   updatedAt?: Date | string
   staff?: Prisma.StaffMemberUncheckedCreateNestedManyWithoutSchoolInput
   testimonials?: Prisma.TestimonialUncheckedCreateNestedManyWithoutSchoolInput
@@ -1772,6 +1800,7 @@ export type SchoolUpdateWithoutPostsInput = {
   officeHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   staff?: Prisma.StaffMemberUpdateManyWithoutSchoolNestedInput
   testimonials?: Prisma.TestimonialUpdateManyWithoutSchoolNestedInput
@@ -1828,6 +1857,7 @@ export type SchoolUncheckedUpdateWithoutPostsInput = {
   officeHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   staff?: Prisma.StaffMemberUncheckedUpdateManyWithoutSchoolNestedInput
   testimonials?: Prisma.TestimonialUncheckedUpdateManyWithoutSchoolNestedInput
@@ -1884,6 +1914,7 @@ export type SchoolCreateWithoutTestimonialsInput = {
   officeHours?: string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: string | null
   updatedAt?: Date | string
   staff?: Prisma.StaffMemberCreateNestedManyWithoutSchoolInput
   posts?: Prisma.PostCreateNestedManyWithoutSchoolInput
@@ -1940,6 +1971,7 @@ export type SchoolUncheckedCreateWithoutTestimonialsInput = {
   officeHours?: string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: string | null
   updatedAt?: Date | string
   staff?: Prisma.StaffMemberUncheckedCreateNestedManyWithoutSchoolInput
   posts?: Prisma.PostUncheckedCreateNestedManyWithoutSchoolInput
@@ -2012,6 +2044,7 @@ export type SchoolUpdateWithoutTestimonialsInput = {
   officeHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   staff?: Prisma.StaffMemberUpdateManyWithoutSchoolNestedInput
   posts?: Prisma.PostUpdateManyWithoutSchoolNestedInput
@@ -2068,6 +2101,7 @@ export type SchoolUncheckedUpdateWithoutTestimonialsInput = {
   officeHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   staff?: Prisma.StaffMemberUncheckedUpdateManyWithoutSchoolNestedInput
   posts?: Prisma.PostUncheckedUpdateManyWithoutSchoolNestedInput
@@ -2124,6 +2158,7 @@ export type SchoolCreateWithoutTermDatesInput = {
   officeHours?: string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: string | null
   updatedAt?: Date | string
   staff?: Prisma.StaffMemberCreateNestedManyWithoutSchoolInput
   posts?: Prisma.PostCreateNestedManyWithoutSchoolInput
@@ -2180,6 +2215,7 @@ export type SchoolUncheckedCreateWithoutTermDatesInput = {
   officeHours?: string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: string | null
   updatedAt?: Date | string
   staff?: Prisma.StaffMemberUncheckedCreateNestedManyWithoutSchoolInput
   posts?: Prisma.PostUncheckedCreateNestedManyWithoutSchoolInput
@@ -2252,6 +2288,7 @@ export type SchoolUpdateWithoutTermDatesInput = {
   officeHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   staff?: Prisma.StaffMemberUpdateManyWithoutSchoolNestedInput
   posts?: Prisma.PostUpdateManyWithoutSchoolNestedInput
@@ -2308,6 +2345,7 @@ export type SchoolUncheckedUpdateWithoutTermDatesInput = {
   officeHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   staff?: Prisma.StaffMemberUncheckedUpdateManyWithoutSchoolNestedInput
   posts?: Prisma.PostUncheckedUpdateManyWithoutSchoolNestedInput
@@ -2364,6 +2402,7 @@ export type SchoolCreateWithoutPhotosInput = {
   officeHours?: string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: string | null
   updatedAt?: Date | string
   staff?: Prisma.StaffMemberCreateNestedManyWithoutSchoolInput
   posts?: Prisma.PostCreateNestedManyWithoutSchoolInput
@@ -2420,6 +2459,7 @@ export type SchoolUncheckedCreateWithoutPhotosInput = {
   officeHours?: string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: string | null
   updatedAt?: Date | string
   staff?: Prisma.StaffMemberUncheckedCreateNestedManyWithoutSchoolInput
   posts?: Prisma.PostUncheckedCreateNestedManyWithoutSchoolInput
@@ -2492,6 +2532,7 @@ export type SchoolUpdateWithoutPhotosInput = {
   officeHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   staff?: Prisma.StaffMemberUpdateManyWithoutSchoolNestedInput
   posts?: Prisma.PostUpdateManyWithoutSchoolNestedInput
@@ -2548,6 +2589,7 @@ export type SchoolUncheckedUpdateWithoutPhotosInput = {
   officeHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactSubjects?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newsletters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  whyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   staff?: Prisma.StaffMemberUncheckedUpdateManyWithoutSchoolNestedInput
   posts?: Prisma.PostUncheckedUpdateManyWithoutSchoolNestedInput
@@ -2671,6 +2713,7 @@ export type SchoolSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   officeHours?: boolean
   contactSubjects?: boolean
   newsletters?: boolean
+  whyLabel?: boolean
   updatedAt?: boolean
   staff?: boolean | Prisma.School$staffArgs<ExtArgs>
   posts?: boolean | Prisma.School$postsArgs<ExtArgs>
@@ -2729,6 +2772,7 @@ export type SchoolSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   officeHours?: boolean
   contactSubjects?: boolean
   newsletters?: boolean
+  whyLabel?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["school"]>
 
@@ -2781,6 +2825,7 @@ export type SchoolSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   officeHours?: boolean
   contactSubjects?: boolean
   newsletters?: boolean
+  whyLabel?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["school"]>
 
@@ -2833,10 +2878,11 @@ export type SchoolSelectScalar = {
   officeHours?: boolean
   contactSubjects?: boolean
   newsletters?: boolean
+  whyLabel?: boolean
   updatedAt?: boolean
 }
 
-export type SchoolOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "schoolName" | "type" | "motto" | "accentColor" | "accentSoft" | "logoUrl" | "heroPhoto" | "address" | "phone" | "email" | "principalName" | "principalPhoto" | "principalMessage" | "province" | "passRate" | "learnerCount" | "yearEstablished" | "ratio" | "features" | "socialFacebook" | "socialTwitter" | "socialYoutube" | "footerBio" | "ctaTitle" | "ctaBody" | "ctaBullets" | "aboutSubtitle" | "aboutHistory" | "aboutHistoryImage" | "mission" | "vision" | "sgbBody" | "awards" | "academicStreams" | "academicSupport" | "admissionsDocs" | "admissionsFees" | "admissionsFeeNote" | "admissionsFAQ" | "admissionsKeyDates" | "studentActivities" | "calendarEvents" | "resourceLinks" | "parentPortalUrl" | "officeHours" | "contactSubjects" | "newsletters" | "updatedAt", ExtArgs["result"]["school"]>
+export type SchoolOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "schoolName" | "type" | "motto" | "accentColor" | "accentSoft" | "logoUrl" | "heroPhoto" | "address" | "phone" | "email" | "principalName" | "principalPhoto" | "principalMessage" | "province" | "passRate" | "learnerCount" | "yearEstablished" | "ratio" | "features" | "socialFacebook" | "socialTwitter" | "socialYoutube" | "footerBio" | "ctaTitle" | "ctaBody" | "ctaBullets" | "aboutSubtitle" | "aboutHistory" | "aboutHistoryImage" | "mission" | "vision" | "sgbBody" | "awards" | "academicStreams" | "academicSupport" | "admissionsDocs" | "admissionsFees" | "admissionsFeeNote" | "admissionsFAQ" | "admissionsKeyDates" | "studentActivities" | "calendarEvents" | "resourceLinks" | "parentPortalUrl" | "officeHours" | "contactSubjects" | "newsletters" | "whyLabel" | "updatedAt", ExtArgs["result"]["school"]>
 export type SchoolInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   staff?: boolean | Prisma.School$staffArgs<ExtArgs>
   posts?: boolean | Prisma.School$postsArgs<ExtArgs>
@@ -2906,6 +2952,7 @@ export type $SchoolPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     officeHours: string | null
     contactSubjects: runtime.JsonValue | null
     newsletters: runtime.JsonValue | null
+    whyLabel: string | null
     updatedAt: Date
   }, ExtArgs["result"]["school"]>
   composites: {}
@@ -3383,6 +3430,7 @@ export interface SchoolFieldRefs {
   readonly officeHours: Prisma.FieldRef<"School", 'String'>
   readonly contactSubjects: Prisma.FieldRef<"School", 'Json'>
   readonly newsletters: Prisma.FieldRef<"School", 'Json'>
+  readonly whyLabel: Prisma.FieldRef<"School", 'String'>
   readonly updatedAt: Prisma.FieldRef<"School", 'DateTime'>
 }
     

@@ -188,6 +188,10 @@ model School {
   // News page
   newsletters      Json?
 
+  // Homepage "Why {label}" section — defaults to the first word of
+  // schoolName when unset (see fetchSchool.ts)
+  whyLabel         String?
+
   staff        StaffMember[]
   posts        Post[]
   testimonials Testimonial[]
@@ -266,6 +270,10 @@ model GalleryPhoto {
   url       String
   caption   String?
   sortOrder Int     @default(0)
+  // Selects this photo into the homepage hero carousel — lets a school curate
+  // a handful of "story" images out of a much larger gallery, instead of the
+  // hero always showing everything or requiring separate uploads.
+  featured  Boolean @default(false)
 
   @@index([schoolId, sortOrder])
 }

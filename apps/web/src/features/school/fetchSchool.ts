@@ -159,6 +159,13 @@ export async function fetchSchool(): Promise<SchoolConfig> {
     province: s.province,
     heroPhoto: s.heroPhoto ?? "",
     photos: (s.photos ?? []).map((p: any) => p.url),
+    // Starred gallery photos drive the hero carousel; if none are starred
+    // yet, fall back to the legacy single heroPhoto so nothing looks empty.
+    heroPhotos: (() => {
+      const featured = (s.photos ?? []).filter((p: any) => p.featured).map((p: any) => p.url);
+      if (featured.length > 0) return featured;
+      return s.heroPhoto ? [s.heroPhoto] : [];
+    })(),
     staffList: (s.staff ?? []).map((m: any) => ({
       name: m.name, role: m.role, subject: m.subject ?? "", photo: m.photo ?? "",
     })),
@@ -183,6 +190,7 @@ export async function fetchSchool(): Promise<SchoolConfig> {
     ctaBullets: Array.isArray(s.ctaBullets) && s.ctaBullets.length > 0
       ? s.ctaBullets
       : ["Applications close 30 September", "Grade 8 & Grade 1 intake", "No application fee"],
+    whyLabel: s.whyLabel?.trim() ? s.whyLabel : s.schoolName.split(" ")[0],
     // About
     aboutSubtitle:    s.aboutSubtitle    ?? "Years of community, learning, and growth.",
     aboutHistory:     Array.isArray(s.aboutHistory)    && s.aboutHistory.length    > 0 ? s.aboutHistory    : DEFAULT_ABOUT_HISTORY,

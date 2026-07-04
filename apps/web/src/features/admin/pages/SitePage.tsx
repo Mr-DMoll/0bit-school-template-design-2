@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2, Star } from "lucide-react";
 import { schoolService, type SchoolSettings } from "@/shared/services/school.service";
 import { Spinner } from "@/shared/components/ui/Spinner";
 import { ImageInput } from "@/shared/components/ui/ImageInput";
@@ -89,7 +89,7 @@ function PairListEditor<T extends Record<string, string>>({ label, value, onChan
 // ── Tabs ─────────────────────────────────────────────────────────────────────
 
 const TABS = [
-  "Hero & Principal", "Stats", "Features", "Social & CTA", "Contact",
+  "Hero & Principal", "Stats", "Features", "Gallery", "Testimonials", "Staff", "Social & CTA", "Contact",
   "About", "Academics", "Admissions", "Student Life", "Resources", "News",
 ] as const;
 type Tab = typeof TABS[number];
@@ -134,7 +134,9 @@ export function SitePage() {
         address: form.address, phone: form.phone, email: form.email, province: form.province,
         officeHours: form.officeHours, contactSubjects: form.contactSubjects,
         // Features
-        features: form.features,
+        features: form.features, whyLabel: form.whyLabel,
+        // Gallery, Testimonials, Staff
+        photos: form.photos, testimonials: form.testimonials, staff: form.staff,
         // Social & CTA
         socialFacebook: form.socialFacebook, socialTwitter: form.socialTwitter, socialYoutube: form.socialYoutube,
         footerBio: form.footerBio, ctaTitle: form.ctaTitle, ctaBody: form.ctaBody, ctaBullets: form.ctaBullets,
@@ -223,7 +225,7 @@ export function SitePage() {
       {/* ── Hero & Principal ─────────────────────────────────────────────────── */}
       {activeTab === "Hero & Principal" && (
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px", alignItems: "start" }}>
-          <Card title="Hero Image" subtitle="The banner image at the top of the homepage.">
+          <Card title="Hero Image" subtitle="Fallback only — shown while no Gallery photos are starred. Once you star any photo in the Gallery tab, that starred set replaces this entirely.">
             <ImageInput label="Hero Photo" value={form.heroPhoto ?? ""} onChange={(url) => set("heroPhoto", url)} onSave={async (url) => { await schoolService.update({ heroPhoto: url }); }} aspect="landscape" />
           </Card>
           <Card title="Principal's Welcome" subtitle="Shown on the homepage and About page.">
@@ -275,7 +277,13 @@ export function SitePage() {
         };
         return (
           <div>
-            <p style={{ fontSize: "13px", color: "var(--color-text-muted)", marginBottom: "16px" }}>The four cards shown in the "Why choose us" section on the homepage.</p>
+            <Card title="Section Heading" subtitle={'The homepage reads "Why [this]" above the four cards below — defaults to the first word of the school name if left blank.'}>
+              <div style={{ ...fg, marginBottom: 0, maxWidth: "320px" }}>
+                <label style={labelStyle}>Label</label>
+                <input style={inputStyle} value={form.whyLabel ?? ""} onChange={(e) => set("whyLabel", e.target.value)} placeholder={(form.schoolName ?? "").split(" ")[0]} />
+              </div>
+            </Card>
+            <p style={{ fontSize: "13px", color: "var(--color-text-muted)", margin: "20px 0 16px" }}>The four cards shown in the &quot;Why choose us&quot; section on the homepage.</p>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
               {features.map((feature, i) => (
                 <div key={i} style={card}>
@@ -294,6 +302,135 @@ export function SitePage() {
                 </div>
               ))}
             </div>
+          </div>
+        );
+      })()}
+
+      {/* ── Gallery ──────────────────────────────────────────────────────────── */}
+      {activeTab === "Gallery" && (() => {
+        const photos = form.photos ?? [];
+        const featuredCount = photos.filter((p) => p.featured).length;
+        const setPhoto = (i: number, key: "url" | "caption", value: string) => {
+          const next = photos.map((p, idx) => idx === i ? { ...p, [key]: value } : p);
+          setForm((f) => ({ ...f, photos: next }));
+        };
+        const toggleFeatured = (i: number) => {
+          const next = photos.map((p, idx) => idx === i ? { ...p, featured: !p.featured } : p);
+          setForm((f) => ({ ...f, photos: next }));
+        };
+        const removePhoto = (i: number) => setForm((f) => ({ ...f, photos: photos.filter((_, idx) => idx !== i) }));
+        const addPhoto = () => setForm((f) => ({ ...f, photos: [...photos, { url: "", caption: "", featured: false }] }));
+        return (
+          <div>
+            <p style={{ fontSize: "13px", color: "var(--color-text-muted)", marginBottom: "16px" }}>
+              Every photo here shows in the &quot;Life at School&quot; section and the full-screen viewer. Star a handful to feature them —
+              {" "}<strong style={{ color: "var(--color-text-primary)" }}>starred photos are what show in the homepage hero carousel</strong>, in the order they appear below.
+              {featuredCount === 0 && " None starred yet, so the hero is showing the fallback Hero Photo from the Hero & Principal tab."}
+            </p>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "16px" }}>
+              {photos.map((photo, i) => (
+                <div key={i} style={{ ...card, border: photo.featured ? "1px solid var(--color-accent)" : card.border as string }}>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "12px" }}>
+                    <span style={{ fontSize: "12px", fontWeight: 600, color: "var(--color-text-muted)", textTransform: "uppercase", letterSpacing: "0.06em" }}>Photo {i + 1}</span>
+                    <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                      <button
+                        type="button"
+                        onClick={() => toggleFeatured(i)}
+                        title={photo.featured ? "Remove from hero carousel" : "Feature in hero carousel"}
+                        style={{ display: "flex", alignItems: "center", gap: "4px", background: "none", border: "none", cursor: "pointer", padding: "2px", color: photo.featured ? "var(--color-accent)" : "var(--color-text-muted)", fontSize: "11px", fontWeight: 600 }}
+                      >
+                        <Star size={14} fill={photo.featured ? "var(--color-accent)" : "none"} /> {photo.featured ? "Featured" : "Feature in hero"}
+                      </button>
+                      <button type="button" onClick={() => removePhoto(i)} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--color-text-muted)", padding: "2px" }}>
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  </div>
+                  <ImageInput value={photo.url ?? ""} onChange={(url) => setPhoto(i, "url", url)} aspect="landscape" />
+                  <div style={{ ...fg, marginTop: "10px", marginBottom: 0 }}>
+                    <label style={labelStyle}>Caption (optional)</label>
+                    <input style={inputStyle} value={photo.caption ?? ""} onChange={(e) => setPhoto(i, "caption", e.target.value)} />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <button type="button" onClick={addPhoto} style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "12px", color: "var(--color-accent)", fontWeight: 600, background: "none", border: "none", cursor: "pointer", padding: "12px 0 0" }}>
+              <Plus size={13} /> Add photo
+            </button>
+          </div>
+        );
+      })()}
+
+      {/* ── Testimonials ─────────────────────────────────────────────────────── */}
+      {activeTab === "Testimonials" && (() => {
+        const testimonials = form.testimonials ?? [];
+        const setField = (i: number, key: "quote" | "author" | "role", value: string) => {
+          const next = testimonials.map((t, idx) => idx === i ? { ...t, [key]: value } : t);
+          setForm((f) => ({ ...f, testimonials: next }));
+        };
+        const remove = (i: number) => setForm((f) => ({ ...f, testimonials: testimonials.filter((_, idx) => idx !== i) }));
+        const add = () => setForm((f) => ({ ...f, testimonials: [...testimonials, { quote: "", author: "", role: "" }] }));
+        return (
+          <div>
+            <p style={{ fontSize: "13px", color: "var(--color-text-muted)", marginBottom: "16px" }}>Shown in the &quot;Voices&quot; section on the homepage.</p>
+            <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+              {testimonials.map((t, i) => (
+                <div key={i} style={card}>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "12px" }}>
+                    <span style={{ fontSize: "12px", fontWeight: 600, color: "var(--color-text-muted)", textTransform: "uppercase", letterSpacing: "0.06em" }}>Testimonial {i + 1}</span>
+                    <button type="button" onClick={() => remove(i)} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--color-text-muted)", padding: "2px" }}>
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                  <div style={fg}>
+                    <label style={labelStyle}>Quote</label>
+                    <textarea style={{ ...inputStyle, minHeight: "80px", resize: "vertical" }} value={t.quote} onChange={(e) => setField(i, "quote", e.target.value)} />
+                  </div>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+                    <div><label style={labelStyle}>Author</label><input style={inputStyle} value={t.author} onChange={(e) => setField(i, "author", e.target.value)} placeholder="Mrs. Precious Mahlangu" /></div>
+                    <div><label style={labelStyle}>Role</label><input style={inputStyle} value={t.role} onChange={(e) => setField(i, "role", e.target.value)} placeholder="Parent, Grade 12" /></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <button type="button" onClick={add} style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "12px", color: "var(--color-accent)", fontWeight: 600, background: "none", border: "none", cursor: "pointer", padding: "12px 0 0" }}>
+              <Plus size={13} /> Add testimonial
+            </button>
+          </div>
+        );
+      })()}
+
+      {/* ── Staff ────────────────────────────────────────────────────────────── */}
+      {activeTab === "Staff" && (() => {
+        const staff = form.staff ?? [];
+        const setField = (i: number, key: "name" | "role" | "subject" | "photo", value: string) => {
+          const next = staff.map((s, idx) => idx === i ? { ...s, [key]: value } : s);
+          setForm((f) => ({ ...f, staff: next }));
+        };
+        const remove = (i: number) => setForm((f) => ({ ...f, staff: staff.filter((_, idx) => idx !== i) }));
+        const add = () => setForm((f) => ({ ...f, staff: [...staff, { name: "", role: "", subject: "", photo: "" }] }));
+        return (
+          <div>
+            <p style={{ fontSize: "13px", color: "var(--color-text-muted)", marginBottom: "16px" }}>Powers the &quot;Dedicated Teachers&quot; avatar strip on the homepage, and the Staff directory.</p>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "16px" }}>
+              {staff.map((member, i) => (
+                <div key={i} style={card}>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "12px" }}>
+                    <span style={{ fontSize: "12px", fontWeight: 600, color: "var(--color-text-muted)", textTransform: "uppercase", letterSpacing: "0.06em" }}>Staff {i + 1}</span>
+                    <button type="button" onClick={() => remove(i)} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--color-text-muted)", padding: "2px" }}>
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                  <ImageInput value={member.photo ?? ""} onChange={(url) => setField(i, "photo", url)} aspect="square" />
+                  <div style={{ ...fg, marginTop: "10px" }}><label style={labelStyle}>Name</label><input style={inputStyle} value={member.name} onChange={(e) => setField(i, "name", e.target.value)} /></div>
+                  <div style={fg}><label style={labelStyle}>Role</label><input style={inputStyle} value={member.role} onChange={(e) => setField(i, "role", e.target.value)} placeholder="Teacher" /></div>
+                  <div style={{ ...fg, marginBottom: 0 }}><label style={labelStyle}>Subject (optional)</label><input style={inputStyle} value={member.subject ?? ""} onChange={(e) => setField(i, "subject", e.target.value)} /></div>
+                </div>
+              ))}
+            </div>
+            <button type="button" onClick={add} style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "12px", color: "var(--color-accent)", fontWeight: 600, background: "none", border: "none", cursor: "pointer", padding: "12px 0 0" }}>
+              <Plus size={13} /> Add staff member
+            </button>
           </div>
         );
       })()}

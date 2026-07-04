@@ -50,6 +50,10 @@ export function Nav({ school, showBlog }: { school: SchoolConfig; showBlog?: boo
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
+  // The homepage hero is a full-viewport dark section that the nav should sit
+  // on top of transparently — every other page keeps the normal solid nav.
+  const transparent = pathname === "/" && !scrolled && !open;
+
   const NAV_LINKS = showBlog
     ? [...BASE_NAV_LINKS.slice(0, 5), { label: "Blog", href: "/blog" }, ...BASE_NAV_LINKS.slice(5)]
     : BASE_NAV_LINKS;
@@ -61,7 +65,13 @@ export function Nav({ school, showBlog }: { school: SchoolConfig; showBlog?: boo
   }, []);
 
   return (
-    <nav className={`sticky top-0 z-50 bg-background transition-shadow ${scrolled ? "shadow-sm" : ""}`} style={{ borderBottom: `1px solid var(--border)` }}>
+    <nav
+      className={`fixed top-0 left-0 right-0 w-full z-50 transition-colors ${transparent ? "bg-transparent" : ""} ${scrolled && !transparent ? "shadow-sm" : ""}`}
+      style={{
+        backgroundColor: transparent ? "transparent" : "var(--foreground)",
+        borderBottom: transparent ? "1px solid transparent" : "1px solid rgba(255,255,255,0.08)",
+      }}
+    >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 flex items-center justify-between h-16 gap-4">
         {/* Logo */}
         <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-3 shrink-0" aria-label="Home">
@@ -73,8 +83,8 @@ export function Nav({ school, showBlog }: { school: SchoolConfig; showBlog?: boo
             </div>
           )}
           <div className="hidden sm:block text-left leading-tight">
-            <div className="text-sm font-semibold text-foreground font-display">{school.schoolName}</div>
-            <div className="text-[11px] text-muted-foreground">{school.motto}</div>
+            <div className="text-sm font-semibold font-display text-white">{school.schoolName}</div>
+            <div className="text-[11px] text-white/60">{school.motto}</div>
           </div>
         </Link>
 
@@ -84,7 +94,7 @@ export function Nav({ school, showBlog }: { school: SchoolConfig; showBlog?: boo
             <Link
               key={href}
               href={href}
-              className={`px-3 py-2 text-sm font-medium rounded-md transition-colors ${pathname === href ? "font-semibold" : "text-muted-foreground hover:text-foreground"}`}
+              className={`px-3 py-2 text-sm font-medium rounded-md transition-colors ${pathname === href ? "font-semibold" : "text-white/70 hover:text-white"}`}
               style={pathname === href ? { color: school.accentColor } : {}}
             >
               {label}
@@ -92,7 +102,7 @@ export function Nav({ school, showBlog }: { school: SchoolConfig; showBlog?: boo
           ))}
           <Link
             href="/login"
-            className="ml-4 px-4 py-2 text-sm font-semibold rounded-lg border border-border text-foreground transition-colors hover:bg-muted"
+            className="ml-4 px-4 py-2 text-sm font-semibold rounded-lg border border-white/20 text-white transition-colors hover:bg-white/10"
           >
             Login
           </Link>
@@ -106,23 +116,23 @@ export function Nav({ school, showBlog }: { school: SchoolConfig; showBlog?: boo
         </div>
 
         {/* Mobile toggle */}
-        <button className="lg:hidden p-2 text-foreground rounded-md hover:bg-muted transition-colors" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
+        <button className="lg:hidden p-2 rounded-md transition-colors text-white hover:bg-white/10" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
       {/* Mobile menu */}
       {open && (
-        <div className="lg:hidden bg-background px-5 pb-5 pt-2" style={{ borderTop: `1px solid var(--border)` }}>
+        <div className="lg:hidden px-5 pb-5 pt-2" style={{ backgroundColor: "var(--foreground)", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
           <div className="flex flex-col gap-0.5">
-            <Link href="/" onClick={() => setOpen(false)} className={`text-left px-3 py-3 text-sm font-medium rounded-md transition-colors hover:bg-muted ${pathname === "/" ? "font-semibold" : "text-muted-foreground"}`} style={pathname === "/" ? { color: school.accentColor } : {}}>Home</Link>
+            <Link href="/" onClick={() => setOpen(false)} className={`text-left px-3 py-3 text-sm font-medium rounded-md transition-colors hover:bg-white/10 ${pathname === "/" ? "font-semibold" : "text-white/70"}`} style={pathname === "/" ? { color: school.accentColor } : {}}>Home</Link>
             {NAV_LINKS.map(({ label, href }) => (
-              <Link key={href} href={href} onClick={() => setOpen(false)} className={`text-left px-3 py-3 text-sm font-medium rounded-md transition-colors hover:bg-muted ${pathname === href ? "font-semibold" : "text-muted-foreground"}`} style={pathname === href ? { color: school.accentColor } : {}}>{label}</Link>
+              <Link key={href} href={href} onClick={() => setOpen(false)} className={`text-left px-3 py-3 text-sm font-medium rounded-md transition-colors hover:bg-white/10 ${pathname === href ? "font-semibold" : "text-white/70"}`} style={pathname === href ? { color: school.accentColor } : {}}>{label}</Link>
             ))}
             <Link href="/admissions" onClick={() => setOpen(false)} className="mt-2 px-4 py-3 text-sm font-semibold text-white rounded-lg text-center" style={{ backgroundColor: school.accentColor }}>
               Apply for Admission
             </Link>
-            <Link href="/login" onClick={() => setOpen(false)} className="px-4 py-3 text-sm font-semibold rounded-lg text-center border border-border text-foreground">
+            <Link href="/login" onClick={() => setOpen(false)} className="px-4 py-3 text-sm font-semibold rounded-lg text-center border border-white/20 text-white">
               Login
             </Link>
           </div>

@@ -196,6 +196,7 @@ export const SchoolScalarFieldEnum = {
   officeHours: 'officeHours',
   contactSubjects: 'contactSubjects',
   newsletters: 'newsletters',
+  whyLabel: 'whyLabel',
   updatedAt: 'updatedAt'
 } as const
 
@@ -264,7 +265,8 @@ export const GalleryPhotoScalarFieldEnum = {
   schoolId: 'schoolId',
   url: 'url',
   caption: 'caption',
-  sortOrder: 'sortOrder'
+  sortOrder: 'sortOrder',
+  featured: 'featured'
 } as const
 
 export type GalleryPhotoScalarFieldEnum = (typeof GalleryPhotoScalarFieldEnum)[keyof typeof GalleryPhotoScalarFieldEnum]

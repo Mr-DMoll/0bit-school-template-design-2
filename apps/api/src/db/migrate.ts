@@ -212,6 +212,7 @@ if (!connectionString) {
     await client.query(`ALTER TABLE "School" ADD COLUMN IF NOT EXISTS "officeHours"         TEXT;`);
     await client.query(`ALTER TABLE "School" ADD COLUMN IF NOT EXISTS "contactSubjects"     JSONB;`);
     await client.query(`ALTER TABLE "School" ADD COLUMN IF NOT EXISTS "newsletters"         JSONB;`);
+    await client.query(`ALTER TABLE "School" ADD COLUMN IF NOT EXISTS "whyLabel"            TEXT;`);
 
     await client.query(`
       CREATE TABLE IF NOT EXISTS "StaffMember" (
@@ -280,9 +281,11 @@ if (!connectionString) {
         "url"       TEXT NOT NULL,
         "caption"   TEXT,
         "sortOrder" INTEGER NOT NULL DEFAULT 0,
+        "featured"  BOOLEAN NOT NULL DEFAULT false,
         CONSTRAINT "GalleryPhoto_pkey" PRIMARY KEY ("id")
       );
     `);
+    await client.query(`ALTER TABLE "GalleryPhoto" ADD COLUMN IF NOT EXISTS "featured" BOOLEAN NOT NULL DEFAULT false;`);
 
     await client.query(`
       CREATE TABLE IF NOT EXISTS "PageView" (
@@ -344,8 +347,8 @@ if (!connectionString) {
           "schoolName" = 'Thandeka Secondary School',
           "type" = 'HIGH',
           "motto" = 'Knowledge. Character. Ubuntu.',
-          "accentColor" = '#C2542E',
-          "accentSoft" = '#E8D9C3',
+          "accentColor" = '#0EA678',
+          "accentSoft" = '#D9F2E8',
           "heroPhoto" = 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1400&h=900&fit=crop&auto=format',
           "address" = '14 Mthembu Street, Soweto, Gauteng, 1804',
           "phone" = '+27 11 938 4421',

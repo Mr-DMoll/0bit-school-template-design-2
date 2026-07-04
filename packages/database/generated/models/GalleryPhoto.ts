@@ -40,6 +40,7 @@ export type GalleryPhotoMinAggregateOutputType = {
   url: string | null
   caption: string | null
   sortOrder: number | null
+  featured: boolean | null
 }
 
 export type GalleryPhotoMaxAggregateOutputType = {
@@ -48,6 +49,7 @@ export type GalleryPhotoMaxAggregateOutputType = {
   url: string | null
   caption: string | null
   sortOrder: number | null
+  featured: boolean | null
 }
 
 export type GalleryPhotoCountAggregateOutputType = {
@@ -56,6 +58,7 @@ export type GalleryPhotoCountAggregateOutputType = {
   url: number
   caption: number
   sortOrder: number
+  featured: number
   _all: number
 }
 
@@ -74,6 +77,7 @@ export type GalleryPhotoMinAggregateInputType = {
   url?: true
   caption?: true
   sortOrder?: true
+  featured?: true
 }
 
 export type GalleryPhotoMaxAggregateInputType = {
@@ -82,6 +86,7 @@ export type GalleryPhotoMaxAggregateInputType = {
   url?: true
   caption?: true
   sortOrder?: true
+  featured?: true
 }
 
 export type GalleryPhotoCountAggregateInputType = {
@@ -90,6 +95,7 @@ export type GalleryPhotoCountAggregateInputType = {
   url?: true
   caption?: true
   sortOrder?: true
+  featured?: true
   _all?: true
 }
 
@@ -185,6 +191,7 @@ export type GalleryPhotoGroupByOutputType = {
   url: string
   caption: string | null
   sortOrder: number
+  featured: boolean
   _count: GalleryPhotoCountAggregateOutputType | null
   _avg: GalleryPhotoAvgAggregateOutputType | null
   _sum: GalleryPhotoSumAggregateOutputType | null
@@ -216,6 +223,7 @@ export type GalleryPhotoWhereInput = {
   url?: Prisma.StringFilter<"GalleryPhoto"> | string
   caption?: Prisma.StringNullableFilter<"GalleryPhoto"> | string | null
   sortOrder?: Prisma.IntFilter<"GalleryPhoto"> | number
+  featured?: Prisma.BoolFilter<"GalleryPhoto"> | boolean
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
 }
 
@@ -225,6 +233,7 @@ export type GalleryPhotoOrderByWithRelationInput = {
   url?: Prisma.SortOrder
   caption?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  featured?: Prisma.SortOrder
   school?: Prisma.SchoolOrderByWithRelationInput
 }
 
@@ -237,6 +246,7 @@ export type GalleryPhotoWhereUniqueInput = Prisma.AtLeast<{
   url?: Prisma.StringFilter<"GalleryPhoto"> | string
   caption?: Prisma.StringNullableFilter<"GalleryPhoto"> | string | null
   sortOrder?: Prisma.IntFilter<"GalleryPhoto"> | number
+  featured?: Prisma.BoolFilter<"GalleryPhoto"> | boolean
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
 }, "id">
 
@@ -246,6 +256,7 @@ export type GalleryPhotoOrderByWithAggregationInput = {
   url?: Prisma.SortOrder
   caption?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  featured?: Prisma.SortOrder
   _count?: Prisma.GalleryPhotoCountOrderByAggregateInput
   _avg?: Prisma.GalleryPhotoAvgOrderByAggregateInput
   _max?: Prisma.GalleryPhotoMaxOrderByAggregateInput
@@ -262,6 +273,7 @@ export type GalleryPhotoScalarWhereWithAggregatesInput = {
   url?: Prisma.StringWithAggregatesFilter<"GalleryPhoto"> | string
   caption?: Prisma.StringNullableWithAggregatesFilter<"GalleryPhoto"> | string | null
   sortOrder?: Prisma.IntWithAggregatesFilter<"GalleryPhoto"> | number
+  featured?: Prisma.BoolWithAggregatesFilter<"GalleryPhoto"> | boolean
 }
 
 export type GalleryPhotoCreateInput = {
@@ -269,6 +281,7 @@ export type GalleryPhotoCreateInput = {
   url: string
   caption?: string | null
   sortOrder?: number
+  featured?: boolean
   school?: Prisma.SchoolCreateNestedOneWithoutPhotosInput
 }
 
@@ -278,6 +291,7 @@ export type GalleryPhotoUncheckedCreateInput = {
   url: string
   caption?: string | null
   sortOrder?: number
+  featured?: boolean
 }
 
 export type GalleryPhotoUpdateInput = {
@@ -285,6 +299,7 @@ export type GalleryPhotoUpdateInput = {
   url?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   school?: Prisma.SchoolUpdateOneRequiredWithoutPhotosNestedInput
 }
 
@@ -294,6 +309,7 @@ export type GalleryPhotoUncheckedUpdateInput = {
   url?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type GalleryPhotoCreateManyInput = {
@@ -302,6 +318,7 @@ export type GalleryPhotoCreateManyInput = {
   url: string
   caption?: string | null
   sortOrder?: number
+  featured?: boolean
 }
 
 export type GalleryPhotoUpdateManyMutationInput = {
@@ -309,6 +326,7 @@ export type GalleryPhotoUpdateManyMutationInput = {
   url?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type GalleryPhotoUncheckedUpdateManyInput = {
@@ -317,6 +335,7 @@ export type GalleryPhotoUncheckedUpdateManyInput = {
   url?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type GalleryPhotoListRelationFilter = {
@@ -335,6 +354,7 @@ export type GalleryPhotoCountOrderByAggregateInput = {
   url?: Prisma.SortOrder
   caption?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  featured?: Prisma.SortOrder
 }
 
 export type GalleryPhotoAvgOrderByAggregateInput = {
@@ -347,6 +367,7 @@ export type GalleryPhotoMaxOrderByAggregateInput = {
   url?: Prisma.SortOrder
   caption?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  featured?: Prisma.SortOrder
 }
 
 export type GalleryPhotoMinOrderByAggregateInput = {
@@ -355,6 +376,7 @@ export type GalleryPhotoMinOrderByAggregateInput = {
   url?: Prisma.SortOrder
   caption?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  featured?: Prisma.SortOrder
 }
 
 export type GalleryPhotoSumOrderByAggregateInput = {
@@ -408,6 +430,7 @@ export type GalleryPhotoCreateWithoutSchoolInput = {
   url: string
   caption?: string | null
   sortOrder?: number
+  featured?: boolean
 }
 
 export type GalleryPhotoUncheckedCreateWithoutSchoolInput = {
@@ -415,6 +438,7 @@ export type GalleryPhotoUncheckedCreateWithoutSchoolInput = {
   url: string
   caption?: string | null
   sortOrder?: number
+  featured?: boolean
 }
 
 export type GalleryPhotoCreateOrConnectWithoutSchoolInput = {
@@ -452,6 +476,7 @@ export type GalleryPhotoScalarWhereInput = {
   url?: Prisma.StringFilter<"GalleryPhoto"> | string
   caption?: Prisma.StringNullableFilter<"GalleryPhoto"> | string | null
   sortOrder?: Prisma.IntFilter<"GalleryPhoto"> | number
+  featured?: Prisma.BoolFilter<"GalleryPhoto"> | boolean
 }
 
 export type GalleryPhotoCreateManySchoolInput = {
@@ -459,6 +484,7 @@ export type GalleryPhotoCreateManySchoolInput = {
   url: string
   caption?: string | null
   sortOrder?: number
+  featured?: boolean
 }
 
 export type GalleryPhotoUpdateWithoutSchoolInput = {
@@ -466,6 +492,7 @@ export type GalleryPhotoUpdateWithoutSchoolInput = {
   url?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type GalleryPhotoUncheckedUpdateWithoutSchoolInput = {
@@ -473,6 +500,7 @@ export type GalleryPhotoUncheckedUpdateWithoutSchoolInput = {
   url?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type GalleryPhotoUncheckedUpdateManyWithoutSchoolInput = {
@@ -480,6 +508,7 @@ export type GalleryPhotoUncheckedUpdateManyWithoutSchoolInput = {
   url?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -490,6 +519,7 @@ export type GalleryPhotoSelect<ExtArgs extends runtime.Types.Extensions.Internal
   url?: boolean
   caption?: boolean
   sortOrder?: boolean
+  featured?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["galleryPhoto"]>
 
@@ -499,6 +529,7 @@ export type GalleryPhotoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   url?: boolean
   caption?: boolean
   sortOrder?: boolean
+  featured?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["galleryPhoto"]>
 
@@ -508,6 +539,7 @@ export type GalleryPhotoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   url?: boolean
   caption?: boolean
   sortOrder?: boolean
+  featured?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["galleryPhoto"]>
 
@@ -517,9 +549,10 @@ export type GalleryPhotoSelectScalar = {
   url?: boolean
   caption?: boolean
   sortOrder?: boolean
+  featured?: boolean
 }
 
-export type GalleryPhotoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "schoolId" | "url" | "caption" | "sortOrder", ExtArgs["result"]["galleryPhoto"]>
+export type GalleryPhotoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "schoolId" | "url" | "caption" | "sortOrder" | "featured", ExtArgs["result"]["galleryPhoto"]>
 export type GalleryPhotoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
 }
@@ -541,6 +574,7 @@ export type $GalleryPhotoPayload<ExtArgs extends runtime.Types.Extensions.Intern
     url: string
     caption: string | null
     sortOrder: number
+    featured: boolean
   }, ExtArgs["result"]["galleryPhoto"]>
   composites: {}
 }
@@ -970,6 +1004,7 @@ export interface GalleryPhotoFieldRefs {
   readonly url: Prisma.FieldRef<"GalleryPhoto", 'String'>
   readonly caption: Prisma.FieldRef<"GalleryPhoto", 'String'>
   readonly sortOrder: Prisma.FieldRef<"GalleryPhoto", 'Int'>
+  readonly featured: Prisma.FieldRef<"GalleryPhoto", 'Boolean'>
 }
     
 
